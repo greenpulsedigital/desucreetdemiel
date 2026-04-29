@@ -1,0 +1,159 @@
+═══════════════════════════════════════════════════════════════════════════════
+DE SUCRE ET DE MIEL - PROCHAINES ÉTAPES
+═══════════════════════════════════════════════════════════════════════════════
+
+LE REWRITE EST TERMINÉ. VOICI CE QU'IL FAUT FAIRE MAINTENANT :
+
+───────────────────────────────────────────────────────────────────────────────
+1. CONFIGURATION LOCALE (URGENTE)
+───────────────────────────────────────────────────────────────────────────────
+
+Créer .env.local à la racine du projet avec :
+
+    SMTP_HOST=smtp.mailer.fr
+    SMTP_PORT=587
+    SMTP_USER=ton_email@example.com
+    SMTP_PASSWORD=ton_mot_de_passe
+    SMTP_SECURE=false
+    SMTP_FROM=noreply@desucreetdemiel.fr
+    ADMIN_EMAIL=bonjour@desucreetdemiel.fr
+
+💡 Ces variables sont REQUISES pour que le formulaire de catalogue fonctionne.
+
+───────────────────────────────────────────────────────────────────────────────
+2. INSTALLER LES DÉPENDANCES
+───────────────────────────────────────────────────────────────────────────────
+
+    npm install nodemailer
+
+───────────────────────────────────────────────────────────────────────────────
+3. TESTER LOCALEMENT
+───────────────────────────────────────────────────────────────────────────────
+
+Démarrer le serveur :
+
+    npm run dev
+
+Ouvrir http://localhost:3000 et vérifier :
+
+    ✓ Hero : "Les Tartes Alpines que font sens"
+    ✓ ProductSection : 3 produits avec vraies descriptions
+    ✓ CatalogDownloadSection : formulaire visible à #catalogue
+    ✓ B2BSection : "Distribution aux épiceries"
+    ✓ TestimonialsSection : témoignages d'épiciers
+    ✓ CTASection : "Prêt à discuter ?"
+    ✓ HistorySection : "D'où ça vient"
+    ✓ Footer : navigation claire
+
+Test du formulaire :
+    1. Remplir email + téléphone
+    2. Cliquer "Télécharger le catalogue"
+    3. Vérifier que le message de succès s'affiche
+    4. Vérifier que l'email arrive dans ta boîte
+
+───────────────────────────────────────────────────────────────────────────────
+4. REMPLACER LES PLACEHOLDERS
+───────────────────────────────────────────────────────────────────────────────
+
+Rechercher dans le code (Cmd+Shift+F) et remplacer :
+
+    "+33 (0)4 75 01 XX XX"   → Ton vrai numéro de téléphone
+    "bonjour@desucreetdemiel.fr" → Ton vrai email
+
+Images :
+    /images/atelier.jpg → Ajouter une vraie photo de l'atelier
+    /images/ceo.jpg → (Peut être supprimé, plus utilisé)
+
+───────────────────────────────────────────────────────────────────────────────
+5. CRÉER LE PDF DU CATALOGUE
+───────────────────────────────────────────────────────────────────────────────
+
+Options :
+
+    A) Hébergement statique (le plus simple) :
+       - Créer le dossier /public/documents/
+       - Placer le PDF : /public/documents/catalogue.pdf
+       - Le lien sera automatiquement disponible
+
+    B) Cloudinary ou autre CDN :
+       - Upload le PDF
+       - Noter l'URL
+       - Mettre à jour le lien dans CatalogDownloadSection.tsx
+
+    C) S3 ou stockage cloud :
+       - Plus complexe, à éviter pour le MVP
+
+Pour le MVP : utiliser l'option A (fichier statique).
+
+───────────────────────────────────────────────────────────────────────────────
+6. VÉRIFIER LES PARAMÈTRES DYNAMIQUES
+───────────────────────────────────────────────────────────────────────────────
+
+SearchReplace pour vérifier :
+    
+    - "25+ épiceries partenaires" → ajuster si besoin
+    - "2000L" de miel/an → ajuster si besoin
+    - Noms des témoignages (Didier, Nathalie, etc.) → vérifier si vrais
+
+───────────────────────────────────────────────────────────────────────────────
+7. TEST FINAL AVANT DÉPLOIEMENT
+───────────────────────────────────────────────────────────────────────────────
+
+Checklist :
+
+    ☐ Email fonctionne (test formulaire)
+    ☐ Images chargent (pas de 404)
+    ☐ Tous les numéros remplacés (XX remplacé)
+    ☐ PDF accessible
+    ☐ Liens internes fonctionnent (#catalogue, #distribution)
+    ☐ Mobile responsive (test sur smartphone)
+    ☐ Performance OK (Lighthouse)
+
+───────────────────────────────────────────────────────────────────────────────
+8. DÉPLOIEMENT
+───────────────────────────────────────────────────────────────────────────────
+
+Une fois tout testé :
+
+    1. Push sur GitHub (ou ton repo)
+    2. Déployer sur Vercel/Netlify
+    3. Configurer variables d'environnement sur la plateforme
+    4. Tester en production
+    5. Annoncer le nouveau site
+
+───────────────────────────────────────────────────────────────────────────────
+FICHIERS IMPORTANTS À CONSULTER
+───────────────────────────────────────────────────────────────────────────────
+
+README_REWRITE.md      → Guide complet du rewrite
+CHANGEMENTS.md         → Détail technique de chaque changement
+.env.local (exemple)   → Variables d'environnement
+
+───────────────────────────────────────────────────────────────────────────────
+SUPPORT / DEBUG
+───────────────────────────────────────────────────────────────────────────────
+
+Si le formulaire ne fonctionne pas :
+    - Vérifier les variables .env.local
+    - Vérifier les credentials SMTP
+    - Checker la console du navigateur (F12)
+    - Checker les logs du serveur (npm run dev)
+
+Si les emails ne partent pas :
+    - Vérifier l'authentification SMTP
+    - Vérifier les paramètres du serveur mail
+    - Essayer un service comme SendGrid ou Resend
+
+───────────────────────────────────────────────────────────────────────────────
+QUESTIONS ?
+───────────────────────────────────────────────────────────────────────────────
+
+Consulte :
+    1. README_REWRITE.md pour la vision globale
+    2. CHANGEMENTS.md pour les détails techniques
+    3. Chaque composant .tsx pour le code
+
+═══════════════════════════════════════════════════════════════════════════════
+Status : ✅ PRÊT POUR QA / AJUSTEMENTS FINAUX
+Dernière mise à jour : 28 avril 2026
+═══════════════════════════════════════════════════════════════════════════════
